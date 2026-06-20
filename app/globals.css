@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------
+   Design tokens (Tailwind v4 CSS-first theme).
+   Generates utilities like bg-bg, text-ink, text-accent, border-line…
+------------------------------------------------------------------- */
+@theme {
+  --color-bg: #0a0a0d;
+  --color-panel: #0e0e12;
+  --color-panel-2: #131318;
+
+  --color-ink: #e8e8ea;
+  --color-ink-bright: #f4f4f6;
+
+  --color-accent: #7c6df2;
+  --color-accent-hover: #8d80f5;
+  --color-term-green: #5ec98a;
+
+  --color-muted: #8a8a92;
+  --color-muted-2: #6b6b75;
+  --color-muted-3: #4a4a52;
+
+  --color-line: #1f1f27;
+  --color-line-2: #26262e;
+
+  /* fonts come from next/font variables set on <html> */
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, monospace;
+}
+
+@keyframes blink   { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+@keyframes floaty  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+@keyframes ring    { 0%{transform:scale(1);opacity:.55} 70%,100%{transform:scale(2);opacity:0} }
+@keyframes fadeUp  { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+@keyframes dot     { 0%,80%,100%{transform:translateY(0);opacity:.4} 40%{transform:translateY(-5px);opacity:1} }
+@keyframes panelIn { from{opacity:0;transform:translateY(20px) scale(.96)} to{opacity:1;transform:none} }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: color-mix(in srgb, var(--color-accent) 35%, transparent); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--color-line-2); border-radius: 6px; }
+}
+
+/* Scroll-reveal: progressive enhancement. With scroll-timeline support the
+   section animates as it enters; otherwise it plays once on load. */
+.reveal { animation: fadeUp 0.8s ease both; }
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation-timeline: view();
+    animation-range: entry 0% cover 20%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto; }
+}
